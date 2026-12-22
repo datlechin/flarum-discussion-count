@@ -49,7 +49,7 @@
                 "forum": true,
                 "js": true,
                 "jsCommon": false,
-                "css": false,
+                "css": true,
                 "locale": false,
                 "gitConf": true,
                 "githubActions": true,
