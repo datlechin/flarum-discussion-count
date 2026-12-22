@@ -1,15 +1,21 @@
 # Discussion Count
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-discussion-count.svg)](https://packagist.org/packages/datlechin/flarum-discussion-count) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-discussion-count.svg)](https://packagist.org/packages/datlechin/flarum-discussion-count)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md) [![Latest Stable Version](https://img.shields.io/packagist/v/datlechin/flarum-discussion-count.svg)](https://packagist.org/packages/datlechin/flarum-discussion-count) [![Total Downloads](https://img.shields.io/packagist/dt/datlechin/flarum-discussion-count.svg)](https://packagist.org/packages/datlechin/flarum-discussion-count) [![Sponsor](https://img.shields.io/github/sponsors/datlechin?logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/datlechin)
 
-A [Flarum](http://flarum.org) extension. Display discussion count against tags.
+A [Flarum](https://flarum.org) extension. Shows the number of discussions next to each tag.
 
-![image](https://user-images.githubusercontent.com/56961917/175866831-2cb3614c-8595-4605-86e6-0b3a06ed177f.png)
-![image](https://user-images.githubusercontent.com/56961917/175866974-088a6193-bff2-4d32-bc27-98b4d759893b.png)
+![Tags in the sidebar](screenshots/forum.png)
+
+![The tags page](screenshots/tags.png)
+
+## Features
+
+- The discussion count next to each tag in the sidebar.
+- The discussion count of each tag and its child tags on the tags page.
 
 ## Installation
 
-Install with composer:
+Requires Flarum 2.0 and [Tags](https://github.com/flarum/tags).
 
 ```sh
 composer require datlechin/flarum-discussion-count:"*"

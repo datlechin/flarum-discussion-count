@@ -1,6 +1,6 @@
 {
     "name": "datlechin/flarum-discussion-count",
-    "description": "Display discussion count against tags.",
+    "description": "Show the number of discussions next to each tag.",
     "keywords": [
         "flarum",
         "flarum extension",
@@ -9,9 +9,22 @@
     ],
     "type": "flarum-extension",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/datlechin/flarum-discussion-count/issues",
+        "source": "https://github.com/datlechin/flarum-discussion-count",
+        "forum": "https://discuss.flarum.org/d/31112"
+    },
+    "homepage": "https://nqd.vn",
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/datlechin"
+        }
+    ],
     "require": {
         "php": "^8.2",
-        "flarum/core": "^2.0.0-beta"
+        "flarum/core": "^2.0",
+        "flarum/tags": "^2.0"
     },
     "authors": [
         {
@@ -20,15 +33,6 @@
             "role": "Developer"
         }
     ],
-    "support": {
-        "source": "https://github.com/datlechin/flarum-discussion-count",
-        "forum": "https://discuss.flarum.org/d/31112"
-    },
-    "autoload": {
-        "psr-4": {
-            "Datlechin\\DiscussionCount\\": "src/"
-        }
-    },
     "extra": {
         "flarum-extension": {
             "title": "Discussion Count",
@@ -45,19 +49,48 @@
                 "forum": true,
                 "js": true,
                 "jsCommon": false,
-                "css": false,
+                "css": true,
                 "locale": false,
                 "gitConf": true,
                 "githubActions": true,
                 "prettier": true,
-                "typescript": false,
+                "typescript": true,
                 "bundlewatch": false,
-                "backendTesting": false,
+                "backendTesting": true,
+                "phpstan": true,
                 "editorConfig": true,
                 "styleci": true
             }
         }
     },
     "minimum-stability": "dev",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "autoload-dev": {
+        "psr-4": {
+            "Datlechin\\DiscussionCount\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": [
+            "@test:integration"
+        ],
+        "test:integration": "phpunit -c tests/phpunit.integration.xml",
+        "test:setup": "@php tests/integration/setup.php",
+        "analyse:phpstan": [
+            "@php tests/phpstan-setup.php",
+            "phpstan analyse"
+        ],
+        "clear-cache:phpstan": "phpstan clear-result-cache"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:integration": "Runs all integration tests.",
+        "test:setup": "Sets up a database for use with integration tests. Execute this only once.",
+        "analyse:phpstan": "Run static analysis"
+    },
+    "require-dev": {
+        "flarum/testing": "^2.0",
+        "flarum/phpstan": "^2.0",
+        "laravel/pint": "^1.18"
+    }
 }
