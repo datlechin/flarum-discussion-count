@@ -9,7 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - Tags is now a required dependency, so it cannot be disabled while this extension is enabled.
-- The sidebar shows the count as a badge, like the post and discussion counts on a user's profile.
+- The sidebar shows the count as a badge instead of "(N)" after the tag name.
 
 ## [2.0.0-beta.1] - 2026-02-24
 
